@@ -33,3 +33,14 @@ pnpm-lock.yaml
 
 # template related files
 example-collection/
+
+# Ignore all environment and secret files
+.env.*
+*.env
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
