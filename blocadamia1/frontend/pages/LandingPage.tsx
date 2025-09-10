@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export const LandingPage = () => {
-  const { connect, connected, account, wallet, wallets } = useWallet();
+  const { connect, connected, account, wallets } = useWallet();
   const [isConnecting, setIsConnecting] = useState(false);
   const navigate = useNavigate();
 

@@ -1,4 +1,4 @@
-import { NETWORK } from "./constants";
+// import of NETWORK removed; not used here
 
 export const CONTRACT_ADDRESS = "0x9f5c1bc6345eeb5c7ee48e51c46143b82dbea8af58484a6d76da16164e7d7316";
 export const MODULE_NAME = "blocadamia";

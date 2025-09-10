@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { QrReader } from "react-qr-reader";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -25,9 +25,7 @@ export const QRScanner = ({ onScan }: QRScannerProps) => {
     }
   };
 
-  const handleError = (err: any) => {
-    setError(err?.message || "Failed to access camera");
-  };
+  // Errors are surfaced via onResult's second arg in newer versions; we store a simple message
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
