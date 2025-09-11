@@ -1,4 +1,6 @@
 import "./index.css";
+// Ensure Node-style globals exist for browser bundles that expect them
+import "@/shims/node-polyfills";
 
 import React from "react";
 import ReactDOM from "react-dom/client";

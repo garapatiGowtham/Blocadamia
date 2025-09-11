@@ -9,11 +9,11 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, shadow, ...props }, ref) => (
-    <div
+  <div
       ref={ref}
       className={cn(
-        "rounded-lg border bg-card text-card-foreground",
-        shadow ? `shadow-${shadow}` : "",
+    "rounded-2xl border border-slate-200 bg-white/95 text-card-foreground shadow-sm",
+    shadow ? `shadow-${shadow}` : "",
         className
       )}
       {...props}

@@ -80,10 +80,20 @@ export function TransferAPT() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h4 className="text-lg font-medium">APT balance: {aptBalance / Math.pow(10, 8)}</h4>
-      Recipient <Input disabled={!account} placeholder="0x1" onChange={(e) => setRecipient(e.target.value)} />
-      Amount{" "}
-      <Input disabled={!account} placeholder="100" onChange={(e) => setTransferAmount(parseFloat(e.target.value))} />
+      <h4 className="text-lg font-medium text-slate-800">APT balance: {aptBalance / Math.pow(10, 8)}</h4>
+      <div className="space-y-2">
+        <span className="text-sm text-slate-600">Recipient</span>
+        <Input disabled={!account} placeholder="0x..." onChange={(e) => setRecipient(e.target.value)} />
+      </div>
+      <div className="space-y-2">
+        <span className="text-sm text-slate-600">Amount</span>
+        <Input
+          disabled={!account}
+          placeholder="100"
+          onChange={(e) => setTransferAmount(parseFloat(e.target.value))}
+        />
+        <p className="text-xs text-slate-500">Enter amount in APT. Ensure amount is less than your balance.</p>
+      </div>
       <Button
         disabled={!account || !recipient || !transferAmount || transferAmount > aptBalance || transferAmount <= 0}
         onClick={onClickButton}

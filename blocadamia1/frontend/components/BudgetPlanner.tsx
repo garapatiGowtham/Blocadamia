@@ -103,10 +103,10 @@ export const BudgetPlanner = () => {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-4">
+      <div className="space-y-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label>Food (%)</Label>
+            <Label className="text-slate-600">Food (%)</Label>
             <Input
               type="number"
               value={budget.food}
@@ -115,7 +115,7 @@ export const BudgetPlanner = () => {
           </div>
           
           <div className="space-y-2">
-            <Label>Rent (%)</Label>
+            <Label className="text-slate-600">Rent (%)</Label>
             <Input
               type="number"
               value={budget.rent}
@@ -124,7 +124,7 @@ export const BudgetPlanner = () => {
           </div>
           
           <div className="space-y-2">
-            <Label>Travel (%)</Label>
+            <Label className="text-slate-600">Travel (%)</Label>
             <Input
               type="number"
               value={budget.travel}
@@ -133,7 +133,7 @@ export const BudgetPlanner = () => {
           </div>
           
           <div className="space-y-2">
-            <Label>Entertainment (%)</Label>
+            <Label className="text-slate-600">Entertainment (%)</Label>
             <Input
               type="number"
               value={budget.entertainment}
@@ -142,7 +142,7 @@ export const BudgetPlanner = () => {
           </div>
           
           <div className="space-y-2">
-            <Label>Education (%)</Label>
+            <Label className="text-slate-600">Education (%)</Label>
             <Input
               type="number"
               value={budget.education}
@@ -151,7 +151,7 @@ export const BudgetPlanner = () => {
           </div>
           
           <div className="space-y-2">
-            <Label>Other (%)</Label>
+            <Label className="text-slate-600">Other (%)</Label>
             <Input
               type="number"
               value={budget.other}
@@ -161,7 +161,7 @@ export const BudgetPlanner = () => {
         </div>
 
         <div className="space-y-2">
-          <Label>Total Budget (APT)</Label>
+          <Label className="text-slate-600">Total Budget (APT)</Label>
           <Input
             type="number"
             value={budget.total}

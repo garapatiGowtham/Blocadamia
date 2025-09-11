@@ -118,28 +118,34 @@ export const QRPayment = () => {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="space-y-2">
-        <Label>Amount (APT)</Label>
-        <Input
-          type="number"
-          placeholder="0.0"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-        />
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <Label className="text-slate-600">Amount (APT)</Label>
+          <div className="relative">
+            <Input
+              type="number"
+              placeholder="0.00"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              className="pl-10"
+            />
+            <span className="absolute inset-y-0 left-3 flex items-center text-slate-400 text-sm">APT</span>
+          </div>
+        </div>
+
+        <div className="space-y-2 md:col-span-1">
+          <Label className="text-slate-600">Recipient Address</Label>
+          <Input
+            placeholder="0x..."
+            value={recipient}
+            onChange={(e) => setRecipient(e.target.value)}
+          />
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <Label>Recipient Address</Label>
-        <Input
-          placeholder="0x..."
-          value={recipient}
-          onChange={(e) => setRecipient(e.target.value)}
-        />
-      </div>
-
-      <div className="flex space-x-4">
-        <Button onClick={handlePayment}>Send Payment</Button>
+      <div className="flex flex-wrap gap-3">
+        <Button onClick={handlePayment} className="">Send Payment</Button>
         <Button variant="outline" onClick={() => setShowQR(!showQR)}>
           {showQR ? "Hide" : "Show"} QR Code
         </Button>
@@ -149,7 +155,7 @@ export const QRPayment = () => {
       </div>
 
       {showQR && (
-        <div className="flex justify-center p-4 bg-white rounded-lg">
+        <div className="flex justify-center p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
           <QRCodeSVG value={JSON.stringify(paymentData)} />
         </div>
       )}

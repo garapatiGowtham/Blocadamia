@@ -8,6 +8,9 @@ import { BudgetPage } from './pages/BudgetPage';
 import { StudentLoansPage } from './pages/StudentLoansPage';
 import { HomePage } from './pages/HomePage';
 import { LandingPage } from './pages/LandingPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { TransactionsPage } from './pages/TransactionsPage';
 import { TopBanner } from "./components/TopBanner";
 
 // Protected Route Component
@@ -38,6 +41,9 @@ function App() {
           }
         >
           <Route path="/home" element={<HomePage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/transactions" element={<TransactionsPage />} />
           <Route path="quick-actions" element={<QuickActionsPage />} />
           <Route path="account" element={<AccountPage />} />
           <Route path="budget" element={<BudgetPage />} />

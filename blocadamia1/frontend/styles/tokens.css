@@ -1,0 +1,39 @@
+/* Design tokens for Blocadamia (Figma-inspired) */
+:root {
+  /* Brand palette */
+  --brand-primary: 234 45% 47%; /* indigo-600 */
+  --brand-primary-700: 234 47% 40%; /* indigo-700 */
+  --brand-accent: 232 35% 58%; /* slate/indigo blend for accents */
+  --brand-surface: 0 0% 100%;
+  --brand-surface-muted: 210 40% 98%; /* slate-50 */
+  --brand-border: 214 32% 91%; /* slate-200 */
+  --brand-text: 222 47% 11%; /* slate-900 */
+  --brand-text-muted: 215 16% 47%; /* slate-500 */
+
+  /* Elevation */
+  --elevation-1: 0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.02);
+  --elevation-2: 0 4px 10px rgba(0,0,0,0.08);
+
+  /* Radii */
+  --radius-lg: 1rem; /* 16px */
+  --radius-xl: 1.25rem; /* 20px */
+}
+
+.btn-brand {
+  background-color: hsl(var(--brand-primary));
+  color: white;
+}
+
+.btn-brand:hover { background-color: hsl(var(--brand-primary-700)); }
+
+.ring-brand { --tw-ring-color: hsl(var(--brand-primary) / 0.35); }
+
+.surface {
+  background-color: hsl(var(--brand-surface));
+  color: hsl(var(--brand-text));
+  border-color: hsl(var(--brand-border));
+}
+
+.surface-muted {
+  background-color: hsl(var(--brand-surface-muted));
+}

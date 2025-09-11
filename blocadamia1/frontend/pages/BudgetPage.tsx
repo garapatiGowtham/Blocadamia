@@ -10,21 +10,16 @@ export const BudgetPage = () => {
       transition={{ duration: 0.5 }}
     >
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8 text-glow">
-          <span className="text-[#f0f7ff]">
-            Budget Planning
-          </span>
+        <h1 className="text-4xl font-bold mb-8">
+          <span className="text-slate-100">Budget Planning</span>
         </h1>
 
-        <Card className="glass-morphism neon-border overflow-hidden group relative">
-          <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+  <Card className="overflow-hidden relative group backdrop-blur-xl bg-white/60 border border-white/30 rounded-2xl transition-shadow">
           <div className="relative z-10">
             <CardHeader>
-              <CardTitle className="text-xl font-semibold text-[#f0f7ff]">
-                Your Budget Allocation
-              </CardTitle>
+              <CardTitle className="text-xl font-semibold text-slate-800">Your Budget Allocation</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="text-slate-700">
               <BudgetPlanner />
             </CardContent>
           </div>

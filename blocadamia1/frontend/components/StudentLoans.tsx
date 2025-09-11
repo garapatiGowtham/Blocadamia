@@ -79,20 +79,20 @@ export const StudentLoans = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-4">
+    <div className="space-y-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="space-y-2">
-          <Label>Loan Amount (APT)</Label>
+          <Label className="text-slate-600">Loan Amount (APT)</Label>
           <Input
             type="number"
-            placeholder="0.0"
+            placeholder="0.00"
             value={loanAmount}
             onChange={(e) => setLoanAmount(e.target.value)}
           />
         </div>
         
         <div className="space-y-2">
-          <Label>Interest Rate (%)</Label>
+          <Label className="text-slate-600">Interest Rate (%)</Label>
           <Input
             type="number"
             value={interestRate}
@@ -101,28 +101,28 @@ export const StudentLoans = () => {
         </div>
         
         <div className="space-y-2">
-          <Label>Duration (Days)</Label>
+          <Label className="text-slate-600">Duration (Days)</Label>
           <Input
             type="number"
             value={duration}
             onChange={(e) => setDuration(e.target.value)}
           />
         </div>
-
-        <Button onClick={requestLoan} className="w-full">
-          Request Loan
-        </Button>
       </div>
 
+      <Button onClick={requestLoan} className="w-full">
+        Request Loan
+      </Button>
+
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Active Loans</h3>
+        <h3 className="text-lg font-semibold text-slate-800">Active Loans</h3>
         {activeLoans.map((loan: any) => (
-          <Card key={loan.id} className="p-4">
-            <div className="space-y-2">
-              <p>Amount: {loan.amount} APT</p>
-              <p>Interest: {loan.interest_rate / 100}%</p>
-              <p>Duration: {loan.duration_days} days</p>
-              <p>Status: {loan.status}</p>
+          <Card key={loan.id} className="p-4 bg-white/95 border border-slate-200 rounded-xl shadow-sm">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-slate-700">
+              <p><span className="text-slate-500">Amount:</span> {loan.amount} APT</p>
+              <p><span className="text-slate-500">Interest:</span> {loan.interest_rate / 100}%</p>
+              <p><span className="text-slate-500">Duration:</span> {loan.duration_days} days</p>
+              <p><span className="text-slate-500">Status:</span> {loan.status}</p>
             </div>
           </Card>
         ))}

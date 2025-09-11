@@ -2,41 +2,48 @@ import { useWallet } from "@aptos-labs/wallet-adapter-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { WalletSelector } from "@/components/WalletSelector";
 import { motion } from "framer-motion";
-import { QrCode, PieChart, GraduationCap } from "lucide-react";
+import { QrCode, PieChart, GraduationCap, User } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface FeatureCardProps {
   title: string;
   description: string;
   icon: React.ReactNode;
   index: number;
+  to: string;
+  cardBg: string;
+  border: string;
+  iconBg: string;
+  iconText?: string;
 }
 
-const FeatureCard = ({ title, description, icon, index }: FeatureCardProps) => (
+const FeatureCard = ({ title, description, icon, index, to, cardBg, border, iconBg, iconText = "text-white" }: FeatureCardProps) => (
   <motion.div
     initial={{ opacity: 0, scale: 0.9, y: 20 }}
     animate={{ opacity: 1, scale: 1, y: 0 }}
     transition={{ duration: 0.5, delay: index * 0.1 }}
     whileHover={{ scale: 1.02, y: -5 }}
-    className="flex-1 min-w-[280px]"
+    className="h-full"
   >
-    <Card className="h-full glass-morphism neon-border overflow-hidden relative group">
-      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-      <div className="absolute -right-8 -top-8 w-24 h-24 bg-gradient-to-br from-[#5c6bc0]/20 to-[#3949ab]/20 rounded-full blur-xl transform group-hover:scale-150 transition-transform duration-500"></div>
-      
-      <CardHeader>
-        <div className="flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-gradient-to-br from-[#5c6bc0] to-[#3949ab] text-white">
-            {icon}
+    <Link to={to} className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5c6bc0] rounded-2xl" aria-label={`Go to ${title}`}>
+      <Card className={`h-full overflow-hidden relative group ${cardBg} border ${border} shadow-sm hover:shadow-md transition-shadow cursor-pointer rounded-2xl`}>
+        <div className="absolute inset-0 pointer-events-none"></div>
+
+        <CardHeader>
+          <div className="flex items-center gap-4">
+            <div className={`p-3 rounded-xl ${iconBg} ${iconText}`}>
+              {icon}
+            </div>
+            <CardTitle className="text-xl font-semibold text-slate-900">
+              {title}
+            </CardTitle>
           </div>
-          <CardTitle className="text-xl bg-gradient-to-r from-[#e3f2fd] to-[#90caf9] text-transparent bg-clip-text">
-            {title}
-          </CardTitle>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <p className="text-white/70 leading-relaxed">{description}</p>
-      </CardContent>
-    </Card>
+        </CardHeader>
+        <CardContent>
+          <p className="text-slate-600 leading-relaxed">{description}</p>
+        </CardContent>
+      </Card>
+    </Link>
   </motion.div>
 );
 
@@ -48,16 +55,41 @@ export const HomePage = () => {
       title: "QR Payments",
       description: "Send and receive payments instantly using QR codes. Scan and transfer funds with just a few taps.",
       icon: <QrCode className="w-6 h-6" />,
+  to: "/quick-actions",
+  cardBg: "bg-indigo-50",
+  border: "border-indigo-100",
+  iconBg: "bg-indigo-600",
+  iconText: "text-white",
     },
     {
       title: "Budget Planning",
       description: "Track and manage your expenses with smart budgeting tools. Get insights into your spending patterns.",
       icon: <PieChart className="w-6 h-6" />,
+  to: "/budget",
+  cardBg: "bg-emerald-50",
+  border: "border-emerald-100",
+  iconBg: "bg-emerald-600",
+  iconText: "text-white",
     },
     {
       title: "Student Loans",
       description: "Access decentralized student loans with competitive rates. Apply and manage your loans seamlessly.",
       icon: <GraduationCap className="w-6 h-6" />,
+  to: "/loans",
+  cardBg: "bg-violet-50",
+  border: "border-violet-100",
+  iconBg: "bg-violet-600",
+  iconText: "text-white",
+    },
+    {
+      title: "Account Overview",
+      description: "Quick review of your account",
+      icon: <User className="w-6 h-6" />,
+      to: "/account",
+  cardBg: "bg-sky-50",
+  border: "border-sky-100",
+  iconBg: "bg-sky-600",
+  iconText: "text-white",
     },
   ];
 
@@ -136,7 +168,7 @@ export const HomePage = () => {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="w-full"
         >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch auto-rows-fr gap-6 max-w-6xl mx-auto">
             {features.map((feature, index) => (
               <FeatureCard
                 key={feature.title}
@@ -144,6 +176,11 @@ export const HomePage = () => {
                 description={feature.description}
                 icon={feature.icon}
                 index={index}
+                to={feature.to}
+                cardBg={feature.cardBg}
+                border={feature.border}
+                iconBg={feature.iconBg}
+                iconText={feature.iconText}
               />
             ))}
           </div>

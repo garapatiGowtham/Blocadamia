@@ -1,11 +1,15 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useWallet } from "@aptos-labs/wallet-adapter-react";
 import { cn } from "@/lib/utils";
 
 export const MainLayout = () => {
   const { connected, disconnect } = useWallet();
+  const location = useLocation();
   const paths = [
     { name: 'Home', path: '/home' },
+    { name: 'Dashboard', path: '/dashboard' },
+    { name: 'Transactions', path: '/transactions' },
+    { name: 'Profile', path: '/profile' },
     { name: 'Quick Actions', path: '/quick-actions' },
     { name: 'Account Overview', path: '/account' },
     { name: 'Budget Planning', path: '/budget' },
@@ -47,11 +51,12 @@ export const MainLayout = () => {
                     <Link
                       key={item.path}
                       to={item.path}
-                      className="px-3 py-2 rounded-md hover:bg-white/5 transition-all duration-200"
-                      style={{ 
-                        color: `rgb(var(--text-secondary))`,
-                        fontSize: "0.9375rem"
-                      }}
+                      className={`px-3 py-2 rounded-md transition-all duration-200 ${
+                        location.pathname === item.path
+                          ? 'bg-white/10 text-white'
+                          : 'hover:bg-white/5'
+                      }`}
+                      style={{ fontSize: "0.9375rem" }}
                     >
                       {item.name}
                     </Link>
@@ -77,8 +82,9 @@ export const MainLayout = () => {
               <Link
                 key={item.path}
                 to={item.path}
-                className="flex flex-col items-center py-3 px-1 rounded-md hover:bg-white/5 transition-all duration-200"
-                style={{ color: `rgb(var(--text-secondary))` }}
+                className={`flex flex-col items-center py-3 px-1 rounded-md transition-all duration-200 ${
+                  location.pathname === item.path ? 'bg-white/10 text-white' : 'hover:bg-white/5'
+                }`}
               >
                 <span className="text-xs text-center">{item.name}</span>
               </Link>

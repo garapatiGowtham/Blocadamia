@@ -42,9 +42,10 @@
   --bg-mid: 30, 41, 59;         /* Slate-800 */
   --bg-end: 51, 65, 85;         /* Slate-700 */
   
-  /* Text colors */
+  /* Text colors - default for dark backgrounds */
   --text-primary: 244, 244, 245;   /* Zinc-100 */
-  --text-secondary: 161, 161, 170;  /* Zinc-400 */
+  --text-secondary: 203, 213, 225; /* Slate-300 */
+  --text-muted: 148, 163, 184;     /* Slate-400 */
   
   /* Accent gradients */
   --accent-start: 139, 92, 246;   /* Violet-500 */
@@ -70,6 +71,11 @@
   border: 1px solid rgba(var(--text-primary), 0.1);
 }
 
+/* High-contrast helpers */
+.text-strong { color: #0f172a; }      /* slate-900 */
+.text-normal { color: #334155; }      /* slate-700 */
+.text-muted  { color: #64748b; }      /* slate-500 */
+
 .soft-shadow {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1),
               0 0 0 1px rgba(255, 255, 255, 0.1);
@@ -90,6 +96,7 @@
     rgb(var(--text-primary)) 20%,
     rgba(var(--text-primary), 0.8) 100%
   );
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
