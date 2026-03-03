@@ -2,6 +2,10 @@ Blocadamia
 
 Blocadamia is a prototype decentralized academic credential management system built on the Aptos blockchain using Move language. It provides a secure, transparent, and tamper-proof way to issue, verify, and manage academic records such as certificates and transcripts.
 
+Authors:
+G. Gowtham Chowdary
+P. Sai Sreekar
+
 🚀 Features
 
 Blockchain-based Credentialing: Academic records are issued as immutable assets on Aptos.
